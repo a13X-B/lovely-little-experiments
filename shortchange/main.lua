@@ -25,7 +25,8 @@ end
 local function naive_toss(n)
 	local c = 0
 	for i=1,n do
-		if rnd:random() > .5 then c = c+1 end
+		c = c + rnd:random(0,1)
+		--if rnd:random() > .5 then c = c+1 end
 	end
 	return c
 end
