@@ -50,7 +50,7 @@ end
 local function toss(n)
 	local count = 0
 	while n > 0 do
-		local v = math.random(0, pot[math.min(48,n)])
+		local v = rnd:random(0, pot[math.min(48,n)])
 		while v > 0 do
 			count = count + lut[v%256]
 			v = math.floor(v/256)
