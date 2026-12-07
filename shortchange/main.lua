@@ -44,8 +44,9 @@ for i = 1,255 do
 end
 
 local pot = table.new(48,0)
-for i=0,48 do
-	pot[i] = 2^i
+pot[1] = 1
+for i=2,48 do
+	pot[i] = pot[i-1]*2+1
 end
 
 local function toss(n)
