@@ -86,7 +86,6 @@ end
 
 local function bitcount2()
 	for i=1,n do
-		result_b[i] = toss2(m)
 		result_b2[i] = toss2(m)
 	end
 end
