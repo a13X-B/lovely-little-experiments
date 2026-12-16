@@ -76,14 +76,14 @@ function tester.draw()
 
 	g.setColor(0,0,1)
 	for i = 1, samples do
-		g.line(i*4-2.5, h, i*4-2.5, h-(samp[3][i]*ms_scale))
+		g.line(i*4-1.5, h, i*4-1.5, h-(samp[3][i]*ms_scale))
 	end
 	g.line(0, h-floor(samp[3].avg*ms_scale)+.5, w, h-floor(samp[3].avg*ms_scale)+.5)
 	g.print(samp[3].avg, 10, 60)
 
 	g.setColor(1,1,1)
 	for i = 1, samples do
-		g.line(i*4-2.5, h, i*4-2.5, h-(samp[4][i]*ms_scale))
+		g.line(i*4-0.5, h, i*4-0.5, h-(samp[4][i]*ms_scale))
 	end
 	g.line(0, h-floor(samp[4].avg*ms_scale)+.5, w, h-floor(samp[4].avg*ms_scale)+.5)
 	g.print(samp[4].avg, 10, 80)
