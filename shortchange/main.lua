@@ -72,15 +72,19 @@ end
 
 -- bitop method 31 at a time
 -- TODO: fix the 32-nd bit bug
+-- bitop method 32 at a time
 local bit = require("bit")
 local function toss2(n)
 	local count = 0
 	while n > 0 do
 		local v = rnd:random(0, pot[math.min(31,n)])
+		local v = rnd:random(0, pot[math.min(32,n)])
 		v = v - bit.band(0x55555555, bit.rshift(v,1))
 		v = bit.band(0x33333333, v) + bit.band(0x33333333, bit.rshift(v,2))
 		count = count + bit.rshift(bit.band(0x0f0f0f0f,v+bit.rshift(v,4))*0x01010101,24)
 		n = n-31
+		count = count + bit.rshift(bit.band(0x0f0f0f0f,v+bit.rshift(v,4))*0x01010101%0x100000000,24)
+		n = n-32
 	end
 	return count
 end
@@ -88,6 +92,7 @@ end
 local function bitcount2()
 	for i=1,n do
 		result_b[i] = toss2(m)
+		result_b2[i] = toss2(m)
 	end
 end
 
